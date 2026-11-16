@@ -2,6 +2,7 @@ import { AccessTime, Place } from "@mui/icons-material";
 import { Avatar, Box, Button, Card, CardContent, CardHeader, Chip, Divider, Typography } from "@mui/material";
 import { Link } from "react-router";
 import { formatDate } from "../../../lib/util";
+import type { Activity } from "../../../lib/types";
 
 type Props = {
     activity: Activity;
@@ -18,11 +19,19 @@ export default function ActivityCard({ activity }: Props) {
         <Card elevation={3} sx={{ borderRadius: 3 }}>
             <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                 <CardHeader
+                    // avatar={<Avatar sx={{ height: 80, width: 80 }} />}
+                    // title={activity.title}
+                    // titleTypographyProps={{
+                    //     fontWeight: 'bold',
+                    //     fontSize: 20
+                    // }}
                     avatar={<Avatar sx={{ height: 80, width: 80 }} />}
                     title={activity.title}
-                    titleTypographyProps={{
-                        fontWeight: 'bold',
-                        fontSize: 20
+                    slotProps={{
+                        title: {
+                            fontWeight: 'bold',
+                            fontSize: 20
+                        }
                     }}
                     subheader={
                         <>
