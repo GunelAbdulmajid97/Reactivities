@@ -2,19 +2,21 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 //import axios from "axios";
 import agent from "../api/agent";
 import { useLocation } from "react-router";
+import { useAccount } from "./useAccount";
 
 export const useActivities = (id?: string) => {
     const queryClient = useQueryClient();
+    const {currentUser}  = useAccount();
     const location = useLocation();
 
-    const { data: activities, isPending } = useQuery({
+    const { data: activities, isLoading } = useQuery({
         queryKey: ['activities'],
         queryFn: async () => {
             // const response = await axios.get<Activity[]>('https://localhost:5001/api/activities');
             const response = await agent.get<Activity[]>('/activities');
             return response.data;
         },
-        enabled: !id && location.pathname === '/activities'
+        enabled: !id && location.pathname === '/activities' && !!currentUser
         // staleTime: 1000 * 60 * 5
     });
 
@@ -24,7 +26,7 @@ export const useActivities = (id?: string) => {
             const response = await agent.get<Activity>(`/activities/${id}`);
             return response.data;
         },
-        enabled: !!id //!! cast id into boolean. id undefined olsa deyer false olacaq
+        enabled: !!id  && !!currentUser //!! cast id into boolean. id undefined olsa deyer false olacaq
     })
 
     const updateActivity = useMutation({
@@ -64,7 +66,7 @@ export const useActivities = (id?: string) => {
 
     return {
         activities,
-        isPending,
+        isLoading,
         updateActivity,
         createActivity,
         deleteActivity,
