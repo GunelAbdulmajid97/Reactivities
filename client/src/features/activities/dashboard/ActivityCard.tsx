@@ -22,7 +22,11 @@ export default function ActivityCard({ activity }: Props) {
                     //     fontWeight: 'bold',
                     //     fontSize: 20
                     // }}
-                    avatar={<Avatar sx={{ height: 80, width: 80 }} />}
+                    avatar={
+                        <Avatar src={activity.hostImageUrl}
+                            sx={{ height: 80, width: 80 }} 
+                            alt="host image"/>
+                    }
                     title={activity.title}
                     slotProps={{
                         title: {
@@ -58,7 +62,7 @@ export default function ActivityCard({ activity }: Props) {
                 <Divider />
                 <Box sx={{ display: 'flex', gap: 2, backgroundColor: 'grey.200', py: 3, pl: 3 }}>
                     {activity.attendees.map(att => (
-                        <AvatarPopover profile={att} key={att.id}/>
+                        <AvatarPopover profile={att} key={att.id} />
                     ))}
                 </Box>
             </CardContent>
