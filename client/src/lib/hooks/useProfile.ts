@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import agent from "../api/agent"
 import { useMemo } from "react";
+import type { ProfileSchema } from "../schemas/profileSchema";
 
 export const useProfile = (id?: string) => {
     const queryClient = useQueryClient();
@@ -22,6 +23,31 @@ export const useProfile = (id?: string) => {
         },
         enabled: !!id
     });
+
+    const editProfile = useMutation({
+        mutationFn: async (profile: ProfileSchema) => {
+            await agent.put('/profiles', profile)
+        },
+        onSuccess: (_, profile) => {
+            queryClient.setQueryData(['user'], (userData: User) => {
+                if (!userData)
+                    return userData;
+                return {
+                    ...userData,
+                    displayName: profile.displayName
+                }
+            });
+            queryClient.setQueryData(['profile', id], (data: Profile) => {
+                if (!data)
+                    return data;
+                return {
+                    ...data,
+                    displayName: profile.displayName,
+                    bio: profile.bio
+                }
+            });
+        }
+    })
 
     const uploadPhoto = useMutation({
         mutationFn: async (file: Blob) => {
@@ -103,6 +129,7 @@ export const useProfile = (id?: string) => {
         isCurrentUser,
         uploadPhoto,
         setMainPhoto,
-        deletePhoto
+        deletePhoto,
+        editProfile
     }
 }

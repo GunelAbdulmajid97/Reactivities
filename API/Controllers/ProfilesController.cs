@@ -9,7 +9,15 @@ namespace API.Controllers;
 
 public class ProfilesController : BaseApiController
 {
+    [HttpPut]
+    public async Task<ActionResult> EditProfile(EditProfile.Command command)
+    {
+        return HandleResult(await Mediator.Send(new EditProfile.Command { DisplayName = command.DisplayName, Bio = command.Bio }));
+    }
+
+
     [HttpPost("add-photo")]
+
     public async Task<ActionResult<Photo>> AddPhoto([FromForm] IFormFile file)
     {
         return HandleResult(await Mediator.Send(new AddPhoto.Command { File = file }));

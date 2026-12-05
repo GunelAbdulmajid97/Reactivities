@@ -14,11 +14,11 @@ export default function PhotoUploadWidget({ uploadPhoto, loading }: Props) {
     const [files, setFiles] = useState<object & { preview: string; }[]>([]);
     const cropperRef = useRef<ReactCropperElement>(null);
 
-useEffect(()=>{
-return ()=>{
-    files.forEach(file=>URL.revokeObjectURL(file.preview))
-}
-},[files]);
+    useEffect(() => {
+        return () => {
+            files.forEach(file => URL.revokeObjectURL(file.preview))
+        }
+    }, [files]);
 
     const onDrop = useCallback((acceptedFiles: File[]) => {
         setFiles(acceptedFiles.map(file => Object.assign(file, {
@@ -67,7 +67,7 @@ return ()=>{
                             style={{ width: 300, height: 300, overflow: 'hidden' }}
                         />
                         <Button
-                            sx={{ my: 1, width:300 }} onClick={onCrop} disabled={loading}
+                            sx={{ my: 1, width: 300 }} onClick={onCrop} disabled={loading}
                             variant="contained" color="secondary"
                         >
                             Upload
