@@ -18,5 +18,6 @@ public class Activity
     public double Longitude { get; set; }
 
     //nav props
-    public ICollection<ActivityAttendee> Attendees {get;set;}=[];
+    public ICollection<ActivityAttendee> Attendees { get; set; } = [];
+    public ICollection<Comment> Comments { get; set; } = [];
 }
