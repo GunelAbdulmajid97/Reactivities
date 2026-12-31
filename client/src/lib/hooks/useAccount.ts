@@ -4,6 +4,7 @@ import agent from "../api/agent";
 import { useNavigate } from "react-router";
 import type { RegisterSchema } from "../schemas/registerSchema";
 import { toast } from "react-toastify";
+import type { ChangePasswordSchema } from "../schemas/changePasswordSchema";
 
 export const useAccount = () => {
     const queryClient = useQueryClient();
@@ -21,6 +22,26 @@ export const useAccount = () => {
         }
     });
 
+    const verifyEmail = useMutation({
+        mutationFn: async ({ userId, code }: { userId: string, code: string }) => {
+            await agent.get(`/confirmEmail?userId=${userId}&code=${code}`);
+        }
+    });
+
+    const resendConfirmationEmail = useMutation({
+        mutationFn: async ({ email, userId }: { email?: string, userId?: string | null }) => {
+            await agent.get(`/account/resendConfirmEmail`, {
+                params: {
+                    email,
+                    userId
+                }
+            })
+        },
+        onSuccess: () => {
+            toast.success('Email sent - please check your email');
+        }
+    });
+
     const { data: currentUser, isLoading: loadingUserInfo } = useQuery({
         queryKey: ['user'],
         queryFn: async () => {
@@ -34,10 +55,10 @@ export const useAccount = () => {
         mutationFn: async (creds: RegisterSchema) => {
             await agent.post('/account/register', creds)
         },
-        onSuccess: () => {
-            toast.success('Register successful - you can now login.');
-            navigate('/login');
-        }
+        // onSuccess: () => {
+        //     toast.success('Register successful - you can now login.');
+        //     navigate('/login');
+        // }
     });
 
     const logoutUser = useMutation({
@@ -51,11 +72,34 @@ export const useAccount = () => {
         }
     });
 
+    const changePassword = useMutation({
+        mutationFn: async (data: ChangePasswordSchema) => {
+            await agent.post('/account/change-password', data);
+        }
+    });
+
+    const forgotPassword = useMutation({
+        mutationFn: async (email: string) => {
+            await agent.post('/forgotPassword', { email })
+        }
+    });
+
+    const resetPassword = useMutation({
+        mutationFn: async (data: ResetPassword) => {
+            await agent.post('/resetPassword', data);
+        }
+    });
+
     return {
         loginUser,
         currentUser,
         logoutUser,
         registerUser,
-        loadingUserInfo
+        loadingUserInfo,
+        verifyEmail,
+        resendConfirmationEmail,
+        changePassword,
+        forgotPassword,
+        resetPassword
     };
 }

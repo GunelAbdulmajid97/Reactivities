@@ -24,7 +24,7 @@ export default function UserMenu() {
             >
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: '2' }}>
                     <Avatar src={currentUser?.imageUrl}
-                    alt="user image"/>
+                        alt="user image" />
                     {currentUser?.displayName}
                 </Box>
             </Button>
@@ -50,6 +50,12 @@ export default function UserMenu() {
                         <Person />
                     </ListItemIcon>
                     <ListItemText>My profile</ListItemText>
+                </MenuItem>
+                <MenuItem component={Link} to='/change-password' onClick={handleClose}>
+                    <ListItemIcon>
+                        <Person />
+                    </ListItemIcon>
+                    <ListItemText>Change Password</ListItemText>
                 </MenuItem>
                 <Divider />
                 <MenuItem onClick={() => {

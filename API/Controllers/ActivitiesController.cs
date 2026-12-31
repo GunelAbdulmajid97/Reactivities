@@ -2,6 +2,7 @@
 using Application.Activities.Commands;
 using Application.Activities.DTOs;
 using Application.Activities.Queries;
+using Application.Core;
 using Domain;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -11,9 +12,10 @@ namespace API.Controllers;
 public class ActivitiesController : BaseApiController
 {
     [HttpGet]
-    public async Task<ActionResult<List<ActivityDto>>> GetActivities()
+    public async Task<ActionResult<PagedList<ActivityDto, DateTime?>>> GetActivities(
+        [FromQuery] ActivityParams activityParams)
     {
-        return await Mediator.Send(new GetActivityList.Query());
+        return HandleResult(await Mediator.Send(new GetActivityList.Query { Params = activityParams }));
     }
 
     [HttpGet("{id}")]
@@ -29,10 +31,10 @@ public class ActivitiesController : BaseApiController
     }
 
     [HttpPut("{id}")]
-    [Authorize(Policy ="IsActivityHost")]
+    [Authorize(Policy = "IsActivityHost")]
     public async Task<ActionResult> EditActivity(string id, EditActivityDto activity)
     {
-        activity.Id=id;
+        activity.Id = id;
         return HandleResult(await Mediator.Send(new EditActivity.Command { ActivityDto = activity }));
     }
 

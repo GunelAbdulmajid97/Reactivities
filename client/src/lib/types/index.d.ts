@@ -1,3 +1,14 @@
+type PagedList<T, TCursor> = {
+    items: T[],
+    nextCursor: TCursor
+}
+
+type ResetPassword = {
+    email:string,
+    resetCode:string,
+    newPassword:stringf
+}
+
 type Activity = {
     id: string
     title: string
@@ -10,26 +21,26 @@ type Activity = {
     latitude: number
     longitude: number
     attendees: Profile[]
-    isGoing:boolean
-    isHost:boolean
-    hostId:string
-    hostDisplayName:string
-    hostImageUrl:string
+    isGoing: boolean
+    isHost: boolean
+    hostId: string
+    hostDisplayName: string
+    hostImageUrl?: string
 }
 
-type Profile={
-    id:string
-    displayName:string
-    bio?:string
-    imageUrl?:string
-    followersCount?:number;
-    followingCount?:number;
-    following?:boolean
+type Profile = {
+    id: string
+    displayName: string
+    bio?: string
+    imageUrl?: string
+    followersCount?: number;
+    followingCount?: number;
+    following?: boolean
 }
 
 type Photo = {
-    id:string
-    url:string
+    id: string
+    url: string
 }
 
 type User = {
@@ -37,7 +48,7 @@ type User = {
     email: string
     displayName: string
     imageUrl?: string
-    bio?:string
+    bio?: string
 }
 
 type LocationIQSuggestion = {
@@ -72,11 +83,11 @@ type LocationIQAddress = {
     neighbourhood?: string
 }
 
-type ChatComment={
-    id:string
-    createdAt:Date
-    body:string
-    userId:string
-    displayName:string
-    imageUrl?:string
+type ChatComment = {
+    id: string
+    createdAt: Date
+    body: string
+    userId: string
+    displayName: string
+    imageUrl?: string
 }

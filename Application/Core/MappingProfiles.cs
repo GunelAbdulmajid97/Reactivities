@@ -15,6 +15,7 @@ public class MappingProfiles : Profile
         CreateMap<Activity, Activity>();
         CreateMap<CreateActivityDto, Activity>();
         CreateMap<EditActivityDto, Activity>();
+        CreateMap<Activity, UserActivityDto>();
 
         CreateMap<Activity, ActivityDto>()
             .ForMember(d => d.HostDisplayName, o => o
